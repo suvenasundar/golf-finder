@@ -12,6 +12,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { CourseFormComponent } from './pages/course-form/course-form.component';
+import { StarsPipe } from './pipes/stars.pipe';
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,7 +22,8 @@ import { CourseFormComponent } from './pages/course-form/course-form.component';
     RegionChipComponent,
     CourseDetailComponent,
     NotFoundComponent,
-    CourseFormComponent
+    CourseFormComponent,
+    StarsPipe
   ],
   imports: [
     BrowserModule,

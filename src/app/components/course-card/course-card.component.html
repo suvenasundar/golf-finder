@@ -9,7 +9,7 @@
     <div class="course-hole_details">
       <p class="course-card__holes">{{course.holes}} holes</p>
       <p class="course-card__par">par {{course.par}}</p>
-      <p class="course-card__rating">rating {{course.rating}}</p>
+      <p class="course-card__rating">rating {{course.rating | stars}}</p>
     </div>
     <div>
         <a [routerLink]="['/courses', course.id]">view details</a>
