@@ -9,14 +9,14 @@ describe('CourseService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],                 // the fake HttpClient
+      imports: [HttpClientTestingModule],
     });
     service = TestBed.inject(CourseService);
     http = TestBed.inject(HttpTestingController);
   });
 
   afterEach(() => {
-    http.verify();                       // fail if any request was left unanswered
+    http.verify();
   });
 
   it('should be created', () => {
@@ -31,15 +31,16 @@ describe('CourseService', () => {
 
     const req = http.expectOne('http://localhost:3000/courses/3');
     expect(req.request.method).toBe('GET');
-    req.flush(fake);                     
+    req.flush(fake);
 
     expect(result).toEqual(fake);
   });
-  it('deletes a course by id', () => {
-  service.deleteCourseById(3).subscribe();
 
-  const req = http.expectOne('http://localhost:3000/courses/3');
-  expect(req.request.method).toBe('DELETE');
-  req.flush(null);
-});
+  it('deletes a course by id', () => {
+    service.deleteCourseById(3).subscribe();
+
+    const req = http.expectOne('http://localhost:3000/courses/3');
+    expect(req.request.method).toBe('DELETE');
+    req.flush(null);
+  });
 });
