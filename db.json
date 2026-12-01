@@ -71,6 +71,18 @@
       "address": "47 Maple Way",
       "lat": 37.8044,
       "lng": -122.2712
+    },
+    {
+      "name": "Palm aire country Club",
+      "city": "Palm Beach",
+      "region": "North",
+      "holes": 18,
+      "par": 72,
+      "address": "3725 PGA Pkwy",
+      "lat": 26.8084604,
+      "lng": -82.6439128,
+      "rating": 0,
+      "id": 7
     }
   ]
 }
