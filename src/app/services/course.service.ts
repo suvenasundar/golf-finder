@@ -19,5 +19,8 @@ export class CourseService {
   addCourse(course:Omit <GolfCourse, 'id'>): Observable <GolfCourse>{
     return this.http.post<GolfCourse>(this.apiUrl, course )
   }
+  deleteCourseById(id: number):Observable <void>{
+    return this.http.delete<void>(`${this.apiUrl}/${id}`)
+  }
   
 }

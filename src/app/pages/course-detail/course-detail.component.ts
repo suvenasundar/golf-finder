@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, switchMap, of, Observable, tap } from 'rxjs';
 import { GolfCourse } from 'src/app/models/golf-course';
 import { CourseService } from 'src/app/services/course.service';
@@ -15,7 +15,7 @@ export class CourseDetailComponent {
   loading = true;
   notFound = false;
 
-  constructor(private route: ActivatedRoute, private courseService: CourseService) {
+  constructor(private route: ActivatedRoute, private courseService: CourseService, private router: Router) {
     this.course$ = this.route.paramMap.pipe(
       switchMap(params => {
         const id = Number(params.get('id'));
@@ -31,6 +31,15 @@ export class CourseDetailComponent {
         );
       })
     );
+  }
+
+  deleteCourse(course: GolfCourse): void{
+    if(!confirm(`Delete ${course.name}?`)){
+      return
+    }
+    this.courseService.deleteCourseById(course.id).subscribe(()=>{
+      this.router.navigate(['/courses'])
+    })
   }
 
   mapUrl(course: GolfCourse): string{

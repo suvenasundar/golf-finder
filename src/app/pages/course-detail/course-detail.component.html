@@ -7,6 +7,7 @@
     <h3>Location</h3>
     <p>{{course.address}}, {{course.city}}</p>
     <a [href]="mapUrl(course)" target="_blank" rel="noopener">Open in Google</a>
+    <button type="button" (click)="deleteCourse(course)">Delete course</button>
 </div>
 
 <p *ngIf="notFound"> course not found</p>
