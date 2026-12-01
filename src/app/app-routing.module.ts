@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'courses', component: CourseListComponent },
   { path: 'courses/new', component:CourseFormComponent},
   { path: 'courses/:id', component: CourseDetailComponent},
+  { path: 'courses/:id/edit', component: CourseFormComponent},
   { path: '**', component: NotFoundComponent}
 ];
 
