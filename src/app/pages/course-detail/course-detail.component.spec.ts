@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { CourseDetailComponent } from './course-detail.component';
 import { StarsPipe } from '../../pipes/stars.pipe';
 import { GolfCourse } from '../../models/golf-course';
+import { environment } from '../../../environments/environment';
 
 describe('CourseDetailComponent', () => {
   let component: CourseDetailComponent;
@@ -36,19 +37,19 @@ describe('CourseDetailComponent', () => {
   });
 
   it('should create', () => {
-    http.expectOne('http://localhost:3000/courses/3').flush(course);
+    http.expectOne(`${environment.apiUrl}/3`).flush(course);
     expect(component).toBeTruthy();
   });
 
   it('shows loading until the course arrives', () => {
     expect(fixture.nativeElement.textContent).toContain('Loading');
-    http.expectOne('http://localhost:3000/courses/3').flush(course);
+    http.expectOne(`${environment.apiUrl}/3`).flush(course);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Loading');
   });
 
   it('shows the course from the route id', () => {
-    http.expectOne('http://localhost:3000/courses/3').flush(course);
+    http.expectOne(`${environment.apiUrl}/3`).flush(course);
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent;
     expect(text).toContain('Sunrise Links');
@@ -56,7 +57,7 @@ describe('CourseDetailComponent', () => {
   });
 
   it('shows not found when the server answers 404', () => {
-    http.expectOne('http://localhost:3000/courses/3').flush({}, { status: 404, statusText: 'Not Found' });
+    http.expectOne(`${environment.apiUrl}/3`).flush({}, { status: 404, statusText: 'Not Found' });
     fixture.detectChanges();
     expect(component.notFound).toBeTrue();
     expect(fixture.nativeElement.textContent).toContain('Course not found');

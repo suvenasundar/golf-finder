@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { CourseService } from './course.service';
 import { GolfCourse } from '../models/golf-course';
+import { environment } from '../../environments/environment';
 
 describe('CourseService', () => {
   let service: CourseService;
@@ -29,7 +30,7 @@ describe('CourseService', () => {
 
     service.getCourseById(3).subscribe(course => result = course);
 
-    const req = http.expectOne('http://localhost:3000/courses/3');
+    const req = http.expectOne(`${environment.apiUrl}/3`);
     expect(req.request.method).toBe('GET');
     req.flush(fake);
 
@@ -39,7 +40,7 @@ describe('CourseService', () => {
   it('deletes a course by id', () => {
     service.deleteCourseById(3).subscribe();
 
-    const req = http.expectOne('http://localhost:3000/courses/3');
+    const req = http.expectOne(`${environment.apiUrl}/3`);
     expect(req.request.method).toBe('DELETE');
     req.flush(null);
   });

@@ -6,6 +6,7 @@ import { CourseCardComponent } from '../../components/course-card/course-card.co
 import { RegionChipComponent } from '../../components/region-chip/region-chip.component';
 import { StarsPipe } from '../../pipes/stars.pipe';
 import { GolfCourse } from '../../models/golf-course';
+import { environment } from '../../../environments/environment';
 
 describe('CourseListComponent', () => {
   let component: CourseListComponent;
@@ -31,7 +32,7 @@ describe('CourseListComponent', () => {
     http = TestBed.inject(HttpTestingController);
 
     fixture.detectChanges();
-    http.expectOne('http://localhost:3000/courses').flush(courses);
+    http.expectOne(environment.apiUrl).flush(courses);
     fixture.detectChanges();
   });
 
