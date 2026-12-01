@@ -1,18 +1,15 @@
-<div class="course-card">
-  <div class="course-card__location">
-    <p class="course-card__name">{{course.name}}</p>
-    <p class="course-card__city">{{course.city}}</p>
-    <p>{{course.region}}</p>
-  </div>
-
-  <div class="course-card__details">
-    <div class="course-hole_details">
-      <p class="course-card__holes">{{course.holes}} holes</p>
-      <p class="course-card__par">par {{course.par}}</p>
-      <p class="course-card__rating">rating {{course.rating | stars}}</p>
-    </div>
-    <div>
-        <a [routerLink]="['/courses', course.id]">view details</a>
-    </div>
-  </div>
-</div>
+<a class="row" [routerLink]="['/courses', course.id]">
+  <span class="row__name">
+    <span class="row__title">{{ course.name }}</span>
+    <span class="row__city">{{ course.city }}</span>
+  </span>
+  <span class="row__meta">
+    <span class="row__region">{{ course.region }}</span>
+    <span class="row__num">{{ course.holes }}</span>
+    <span class="row__num row__num--narrow">{{ course.par }}</span>
+    <span class="row__rating">
+      <span class="stars" aria-hidden="true">{{ course.rating | stars }}</span>
+      <span class="row__score">{{ course.rating }}</span>
+    </span>
+  </span>
+</a>

@@ -1,15 +1,60 @@
-<a [routerLink]="['/courses']">← All courses</a>
-<p *ngIf="loading">Loading ...</p>
-<div *ngIf="course$ | async as course">
-    <h2>{{course.name}}</h2>
-    <p>{{course.city}} . {{course.region}}</p>
-    <p>{{course.holes}} holes . par {{course.par}}. rating {{course.rating | stars}}</p>
-    <h3>Location</h3>
-    <p>{{course.address}}, {{course.city}}</p>
-    <a [href]="mapUrl(course)" target="_blank" rel="noopener">Open in Google</a>
-    <button type="button" (click)="deleteCourse(course)">Delete course</button>
-    <a [routerLink]="['/courses', course.id, 'edit']">Edit</a>
-</div>
+<main class="container page">
+  <a routerLink="/courses" class="back-link">
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+    All courses
+  </a>
 
-<p *ngIf="notFound"> course not found</p>
+  <p *ngIf="loading" class="muted">Loading…</p>
 
+  <div *ngIf="course$ | async as course" class="detail">
+    <div class="detail__head">
+      <div class="detail__title">
+        <span class="eyebrow">{{ course.region }} region</span>
+        <h1 class="detail__name">{{ course.name }}</h1>
+        <p class="muted">{{ course.city }}</p>
+      </div>
+      <div class="detail__actions">
+        <a [routerLink]="['/courses', course.id, 'edit']" class="btn btn--outline">Edit</a>
+        <button type="button" class="btn btn--danger" (click)="deleteCourse(course)">Delete</button>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div class="facts__item">
+        <dt class="eyebrow">Holes</dt>
+        <dd class="facts__value">{{ course.holes }}</dd>
+      </div>
+      <div class="facts__item">
+        <dt class="eyebrow">Par</dt>
+        <dd class="facts__value">{{ course.par }}</dd>
+      </div>
+      <div class="facts__item">
+        <dt class="eyebrow">Rating</dt>
+        <dd class="facts__value facts__value--rating">
+          <span class="stars" aria-hidden="true">{{ course.rating | stars }}</span>
+          <span>{{ course.rating }}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <section class="location" aria-labelledby="location-title">
+      <h2 id="location-title" class="eyebrow">Location</h2>
+      <div class="location__body">
+        <div class="location__text">
+          <p class="location__address">{{ course.address }}, {{ course.city }}</p>
+          <p class="muted location__coords">{{ course.lat }}, {{ course.lng }}</p>
+        </div>
+        <a [href]="mapUrl(course)" target="_blank" rel="noopener" class="btn btn--primary">
+          Open in Google Maps
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div *ngIf="notFound" class="empty-state">
+    <h1 class="empty-state__title">Course not found</h1>
+    <p class="muted">There's no course with this id. It may have been deleted.</p>
+    <a routerLink="/courses" class="back-link">Back to all courses</a>
+  </div>
+</main>

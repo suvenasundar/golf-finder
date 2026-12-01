@@ -1,0 +1,98 @@
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--color-line);
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px;
+
+    &:first-child {
+      padding-left: 4px;
+    }
+
+    & + & {
+      border-left: 1px solid var(--color-line);
+    }
+  }
+
+  &__value {
+    font-size: 24px;
+    font-weight: 500;
+
+    &--rating {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+
+      .stars {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__address {
+    font-size: 17px;
+  }
+
+  &__coords {
+    font-size: 13px;
+  }
+}

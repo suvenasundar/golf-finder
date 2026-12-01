@@ -1,45 +1,91 @@
-<h2 *ngIf="!notFound">{{ editId ? 'Edit course' : 'Add a course' }}</h2>
+<main class="container page form-page">
+  <a [routerLink]="editId ? ['/courses', editId] : ['/courses']" class="back-link">
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg>
+    {{ editId ? 'Back to course' : 'All courses' }}
+  </a>
 
-<form [formGroup]="form" (ngSubmit)="save()" *ngIf="!notFound">
-    <label for="name">Name</label>
-    <input id="name" formControlName="name">
-    <p *ngIf="form.controls.name.touched && form.controls.name.errors?.['required']">Name is required</p>
-    <p *ngIf="form.controls.name.touched && form.controls.name.errors?.['minlength']">Name must be at least 3 characters</p>
-    <label for="city">City</label>
-    <input id="city" formControlName="city">
-    <p *ngIf="form.controls.city.touched && form.controls.city.errors?.['required']">City is required</p>
-    <label for="address">Address</label>
-    <input id="address" formControlName="address">
-    <p *ngIf="form.controls.address.touched && form.controls.address.errors?.['required']">Address is required</p>
-    <label for="region">Region</label>
-    <select id="region" formControlName="region">
-        <option>North</option>
-        <option>South</option>
-        <option>West</option>
-        <option>East</option>
-    </select>
-   <label for="holes">Holes</label>
-   <input id="holes" type="number" formControlName="holes">
-   <p *ngIf="form.controls.holes.touched && form.controls.holes.hasError('required')">Holes is required</p>
-   <p *ngIf="form.controls.holes.touched && form.controls.holes.hasError('min')">Holes must be at least 1</p>
-   <label for="par">Par</label>
-   <input id="par" type="number" formControlName="par">
-   <p *ngIf="form.controls.par.touched && form.controls.par.hasError('required')">Par is required</p>
-   <p *ngIf="form.controls.par.touched && form.controls.par.hasError('min')">Par must be at least 2</p>
-   <label for="lat">Latitude</label>
-   <input type="number" id="lat" formControlName="lat">
-   <p *ngIf="form.controls.lat.touched && form.controls.lat.hasError('required')">Latitude is required</p>
-   <p *ngIf="form.controls.lat.touched && (form.controls.lat.hasError('min') || form.controls.lat.hasError('max'))">Latitude must be between -90 to 90</p>
-   <label for="lng">Longitude</label>
-   <input type="number" id="lng" formControlName="lng">
-   <p *ngIf="form.controls.lng.touched && form.controls.lng.hasError('required')">Longitude is required</p>
-   <p *ngIf="form.controls.lng.touched && (form.controls.lng.hasError('min') || form.controls.lng.hasError('max'))">Longitude must be between -180 to 180</p>
-   <button type="submit" [disabled]="form.invalid">Save</button>
-  
-</form>
-<div *ngIf="notFound">
-    <p>Course not Found</p>
-    <a [routerLink]="['/courses']" >← Back to all courses</a>
-</div>
- 
+  <div *ngIf="!notFound" class="form-head">
+    <h1 class="page-title">{{ editId ? 'Edit course' : 'Add a course' }}</h1>
+    <p class="muted">All fields are required.</p>
+  </div>
 
+  <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!notFound" class="form">
+    <fieldset class="form__section">
+      <legend class="eyebrow">Course</legend>
+
+      <div class="field field--wide">
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" [class.invalid]="form.controls.name.touched && form.controls.name.invalid">
+        <p class="error" *ngIf="form.controls.name.touched && form.controls.name.errors?.['required']">Name is required</p>
+        <p class="error" *ngIf="form.controls.name.touched && form.controls.name.errors?.['minlength']">Name must be at least 3 characters</p>
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <input id="city" formControlName="city" [class.invalid]="form.controls.city.touched && form.controls.city.invalid">
+        <p class="error" *ngIf="form.controls.city.touched && form.controls.city.errors?.['required']">City is required</p>
+      </div>
+
+      <div class="field">
+        <label for="region">Region</label>
+        <select id="region" formControlName="region">
+          <option>North</option>
+          <option>South</option>
+          <option>West</option>
+          <option>East</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="holes">Holes</label>
+        <input id="holes" type="number" formControlName="holes" [class.invalid]="form.controls.holes.touched && form.controls.holes.invalid">
+        <p class="error" *ngIf="form.controls.holes.touched && form.controls.holes.hasError('required')">Holes is required</p>
+        <p class="error" *ngIf="form.controls.holes.touched && form.controls.holes.hasError('min')">Holes must be at least 1</p>
+      </div>
+
+      <div class="field">
+        <label for="par">Par</label>
+        <input id="par" type="number" formControlName="par" [class.invalid]="form.controls.par.touched && form.controls.par.invalid">
+        <p class="error" *ngIf="form.controls.par.touched && form.controls.par.hasError('required')">Par is required</p>
+        <p class="error" *ngIf="form.controls.par.touched && form.controls.par.hasError('min')">Par must be at least 2</p>
+      </div>
+    </fieldset>
+
+    <hr class="form__divider">
+
+    <fieldset class="form__section">
+      <legend class="eyebrow">Location</legend>
+
+      <div class="field field--wide">
+        <label for="address">Address</label>
+        <input id="address" formControlName="address" [class.invalid]="form.controls.address.touched && form.controls.address.invalid">
+        <p class="error" *ngIf="form.controls.address.touched && form.controls.address.errors?.['required']">Address is required</p>
+      </div>
+
+      <div class="field">
+        <label for="lat">Latitude</label>
+        <input id="lat" type="number" formControlName="lat" placeholder="-90 to 90" [class.invalid]="form.controls.lat.touched && form.controls.lat.invalid">
+        <p class="error" *ngIf="form.controls.lat.touched && form.controls.lat.hasError('required')">Latitude is required</p>
+        <p class="error" *ngIf="form.controls.lat.touched && (form.controls.lat.hasError('min') || form.controls.lat.hasError('max'))">Latitude must be between -90 and 90</p>
+      </div>
+
+      <div class="field">
+        <label for="lng">Longitude</label>
+        <input id="lng" type="number" formControlName="lng" placeholder="-180 to 180" [class.invalid]="form.controls.lng.touched && form.controls.lng.invalid">
+        <p class="error" *ngIf="form.controls.lng.touched && form.controls.lng.hasError('required')">Longitude is required</p>
+        <p class="error" *ngIf="form.controls.lng.touched && (form.controls.lng.hasError('min') || form.controls.lng.hasError('max'))">Longitude must be between -180 and 180</p>
+      </div>
+    </fieldset>
+
+    <div class="form__actions">
+      <button type="submit" class="btn btn--primary" [disabled]="form.invalid">{{ editId ? 'Save changes' : 'Add course' }}</button>
+      <a [routerLink]="editId ? ['/courses', editId] : ['/courses']" class="back-link">Cancel</a>
+    </div>
+  </form>
+
+  <div *ngIf="notFound" class="empty-state">
+    <h1 class="empty-state__title">Course not found</h1>
+    <p class="muted">There's no course with this id to edit.</p>
+    <a routerLink="/courses" class="back-link">Back to all courses</a>
+  </div>
+</main>
