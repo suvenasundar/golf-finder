@@ -22,17 +22,26 @@ export class CourseFormComponent implements OnInit{
 
   })
   editId:number|null = null;
+  rating = 0;
   save(): void {
     const raw = this.form.getRawValue();
-    const newCourse: Omit <GolfCourse, 'id'> = {
+    const course: Omit <GolfCourse, 'id'> = {
       ...raw,
       lat:raw.lat ?? 0,
       lng:raw.lng ?? 0,
-      rating: 0,
+      rating: this.rating,
     };
-    this.courseService.addCourse(newCourse).subscribe(created => {
-      this.router.navigate(['/courses',created.id])
-    })
+    if(this.editId){
+      this.courseService.updateCourseById(this.editId, course).subscribe(() => {
+        this.router.navigate(['/courses', this.editId])
+      })
+
+    }
+    else{
+      this.courseService.addCourse(course).subscribe(created =>{
+        this.router.navigate(['/courses', created.id])
+      })
+    }
   }
   ngOnInit(): void{
     const id = this.route.snapshot.paramMap.get('id')
@@ -40,8 +49,9 @@ export class CourseFormComponent implements OnInit{
       this.editId = Number(id);
       this.courseService.getCourseById(this.editId).subscribe(course =>{
         this.form.patchValue(course)
+        this.rating = course.rating
       })
-    }
+    } 
   }
 
 }
