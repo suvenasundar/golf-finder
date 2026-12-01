@@ -71,18 +71,6 @@
       "address": "47 Maple Way",
       "lat": 37.8044,
       "lng": -122.2712
-    },
-    {
-      "name": "Palm aire country Club",
-      "city": "Palm Beach",
-      "region": "North",
-      "holes": 18,
-      "par": 72,
-      "rating": 0,
-      "address": "",
-      "lat": 0,
-      "lng": 0,
-      "id": 7
     }
   ]
 }
