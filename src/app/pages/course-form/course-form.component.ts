@@ -23,6 +23,7 @@ export class CourseFormComponent implements OnInit{
   })
   editId:number|null = null;
   rating = 0;
+  notFound = false;
   save(): void {
     const raw = this.form.getRawValue();
     const course: Omit <GolfCourse, 'id'> = {
@@ -47,10 +48,17 @@ export class CourseFormComponent implements OnInit{
     const id = this.route.snapshot.paramMap.get('id')
     if(id){
       this.editId = Number(id);
-      this.courseService.getCourseById(this.editId).subscribe(course =>{
-        this.form.patchValue(course)
-        this.rating = course.rating
-      })
+      this.courseService.getCourseById(this.editId).subscribe(
+        {
+          next: course =>{
+            this.form.patchValue(course)
+            this.rating = course.rating;
+          },
+          error:() => {
+            this.notFound = true;
+          }
+        }
+    )
     } 
   }
 

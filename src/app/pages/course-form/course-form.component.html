@@ -1,6 +1,6 @@
-<h2>{{ editId ? 'Edit course' : 'Add a course' }}</h2>
+<h2 *ngIf="!notFound">{{ editId ? 'Edit course' : 'Add a course' }}</h2>
 
-<form [formGroup]="form" (ngSubmit)="save()">
+<form [formGroup]="form" (ngSubmit)="save()" *ngIf="!notFound">
     <label for="name">Name</label>
     <input id="name" formControlName="name">
     <p *ngIf="form.controls.name.touched && form.controls.name.errors?.['required']">Name is required</p>
@@ -37,5 +37,9 @@
    <button type="submit" [disabled]="form.invalid">Save</button>
   
 </form>
+<div *ngIf="notFound">
+    <p>Course not Found</p>
+    <a [routerLink]="['/courses']" >← Back to all courses</a>
+</div>
  
 
