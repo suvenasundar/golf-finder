@@ -1,0 +1,6 @@
+@GolfFinder.Api_HostAddress = http://localhost:5206
+
+GET {{GolfFinder.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
