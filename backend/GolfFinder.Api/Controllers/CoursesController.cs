@@ -123,5 +123,22 @@ public class CoursesController : ControllerBase
         return Ok(course);
     }
 
+    // Post: api/courses
+    [HttpPost]
+
+    public ActionResult<GolfCourse> CreateCourse(GolfCourse newCourse)
+    {
+        if (newCourse == null)
+        {
+            return BadRequest();
+        }
+
+        // Assign a new Id to the course
+        newCourse.Id = Courses.Max(c => c.Id) + 1;
+        Courses.Add(newCourse);
+
+        return CreatedAtAction(nameof(GetCourseById), new { id = newCourse.Id }, newCourse);
+    }
+
     
 }
