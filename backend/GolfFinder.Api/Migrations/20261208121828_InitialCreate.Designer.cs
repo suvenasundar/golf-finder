@@ -4,56 +4,64 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
 namespace GolfFinder.Api.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261208114707_InitialCreate")]
+    [Migration("20261208121828_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder
+                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("GolfFinder.Api.Models.GolfCourse", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<string>("City")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<int>("Holes")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<double>("Lat")
-                        .HasColumnType("REAL");
+                        .HasColumnType("double precision");
 
                     b.Property<double>("Lng")
-                        .HasColumnType("REAL");
+                        .HasColumnType("double precision");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("TEXT");
+                        .HasColumnType("text");
 
                     b.Property<int>("Par")
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("integer");
 
                     b.Property<double>("Rating")
-                        .HasColumnType("REAL");
+                        .HasColumnType("double precision");
 
-                    b.Property<int>("Region")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Region")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -71,7 +79,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Lakeview Golf Club",
                             Par = 72,
                             Rating = 4.5999999999999996,
-                            Region = 0
+                            Region = "North"
                         },
                         new
                         {
@@ -84,7 +92,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Green Hills Course",
                             Par = 36,
                             Rating = 4.0999999999999996,
-                            Region = 0
+                            Region = "North"
                         },
                         new
                         {
@@ -97,7 +105,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Sunrise Links",
                             Par = 71,
                             Rating = 4.4000000000000004,
-                            Region = 2
+                            Region = "East"
                         },
                         new
                         {
@@ -110,7 +118,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Old Oak Golf Club",
                             Par = 70,
                             Rating = 4.2000000000000002,
-                            Region = 3
+                            Region = "West"
                         },
                         new
                         {
@@ -123,7 +131,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Coastal Dunes Course",
                             Par = 72,
                             Rating = 4.7999999999999998,
-                            Region = 1
+                            Region = "South"
                         },
                         new
                         {
@@ -136,7 +144,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Maple Ridge Golf Club",
                             Par = 35,
                             Rating = 3.8999999999999999,
-                            Region = 3
+                            Region = "West"
                         },
                         new
                         {
@@ -149,7 +157,7 @@ namespace GolfFinder.Api.Migrations
                             Name = "Palm Aire Country Club",
                             Par = 72,
                             Rating = 4.0,
-                            Region = 1
+                            Region = "South"
                         });
                 });
 #pragma warning restore 612, 618
