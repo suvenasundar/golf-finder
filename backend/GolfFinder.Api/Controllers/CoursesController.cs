@@ -102,14 +102,12 @@ public class CoursesController : ControllerBase
         }
     };
 
-    // GET: api/courses
     [HttpGet]
     public ActionResult<IEnumerable<GolfCourse>> GetCourses()
     {
         return Ok(Courses);
     }
 
-    // GET: api/courses/1
     [HttpGet("{id:int}")]
     public ActionResult<GolfCourse> GetCourseById(int id)
     {
@@ -123,9 +121,7 @@ public class CoursesController : ControllerBase
         return Ok(course);
     }
 
-    // Post: api/courses
     [HttpPost]
-
     public ActionResult<GolfCourse> CreateCourse(GolfCourse newCourse)
     {
         if (newCourse == null)
@@ -138,6 +134,29 @@ public class CoursesController : ControllerBase
         Courses.Add(newCourse);
 
         return CreatedAtAction(nameof(GetCourseById), new { id = newCourse.Id }, newCourse);
+    }
+
+    [HttpPut("{id:int}")]
+    public ActionResult UpdateCourse(int id, GolfCourse updatedCourse)
+    {
+        var existingCourse = Courses.FirstOrDefault(c => c.Id == id);
+        if (existingCourse == null)
+        {
+            return NotFound();
+        }
+        existingCourse.Name = updatedCourse.Name;
+        existingCourse.City = updatedCourse.City;
+        existingCourse.Region = updatedCourse.Region;
+        existingCourse.Holes = updatedCourse.Holes;
+        existingCourse.Par = updatedCourse.Par;
+        existingCourse.Rating = updatedCourse.Rating;
+        existingCourse.Address = updatedCourse.Address;
+        existingCourse.Lat = updatedCourse.Lat;
+        existingCourse.Lng = updatedCourse.Lng;
+
+        return NoContent();
+    
+        
     }
 
     
