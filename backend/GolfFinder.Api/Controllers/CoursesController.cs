@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using GolfFinder.Api.Models;   
-
+using GolfFinder.Api.Dtos;
 namespace GolfFinder.Api.Controllers;
 
 [ApiController]
@@ -122,37 +122,44 @@ public class CoursesController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult<GolfCourse> CreateCourse(GolfCourse newCourse)
-    {
-        if (newCourse == null)
+    public ActionResult<GolfCourse> CreateCourse(CourseRequest request)
+    {   
+        var course = new GolfCourse
         {
-            return BadRequest();
-        }
+            Id = Courses.Max(c => c.Id) + 1,
+            Name = request.Name,
+            City = request.City,
+            Region = request.Region,
+            Holes = request.Holes,
+            Par = request.Par,
+            Rating = request.Rating,
+            Address = request.Address,
+            Lat = request.Lat,
+            Lng = request.Lng
+        };  
+    
+        Courses.Add(course);
 
-        // Assign a new Id to the course
-        newCourse.Id = Courses.Max(c => c.Id) + 1;
-        Courses.Add(newCourse);
-
-        return CreatedAtAction(nameof(GetCourseById), new { id = newCourse.Id }, newCourse);
+        return CreatedAtAction(nameof(GetCourseById), new { id = course.Id }, course);
     }
 
     [HttpPut("{id:int}")]
-    public ActionResult UpdateCourse(int id, GolfCourse updatedCourse)
+    public ActionResult UpdateCourse(int id, CourseRequest request)
     {
         var existingCourse = Courses.FirstOrDefault(c => c.Id == id);
         if (existingCourse == null)
         {
             return NotFound();
         }
-        existingCourse.Name = updatedCourse.Name;
-        existingCourse.City = updatedCourse.City;
-        existingCourse.Region = updatedCourse.Region;
-        existingCourse.Holes = updatedCourse.Holes;
-        existingCourse.Par = updatedCourse.Par;
-        existingCourse.Rating = updatedCourse.Rating;
-        existingCourse.Address = updatedCourse.Address;
-        existingCourse.Lat = updatedCourse.Lat;
-        existingCourse.Lng = updatedCourse.Lng;
+        existingCourse.Name = request.Name;
+        existingCourse.City = request.City;
+        existingCourse.Region = request.Region;
+        existingCourse.Holes = request.Holes;
+        existingCourse.Par = request.Par;
+        existingCourse.Rating = request.Rating;
+        existingCourse.Address = request.Address;
+        existingCourse.Lat = request.Lat;
+        existingCourse.Lng = request.Lng;
 
         return NoContent();
     
