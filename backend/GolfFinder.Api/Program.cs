@@ -1,6 +1,9 @@
 using Scalar.AspNetCore; 
 using System.Text.Json.Serialization;
 using GolfFinder.Api.Repositories;
+using GolfFinder.Api.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -11,12 +14,14 @@ builder.Services.AddControllers().AddJsonOptions(options =>
 });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddSingleton<ICourseRepository, InMemoryCourseRepository>();
+builder.Services.AddScoped<ICourseRepository, EfCourseRepository>();    
 builder.Services.AddCors(options =>
     options.AddPolicy("Angular", policy =>
         policy.WithOrigins("http://localhost:4100")
               .AllowAnyHeader()
               .AllowAnyMethod()));
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
 var app = builder.Build();
 
