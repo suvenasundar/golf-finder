@@ -159,5 +159,16 @@ public class CoursesController : ControllerBase
         
     }
 
-    
+    [HttpDelete("{id:int}")]
+    public ActionResult DeleteCourse(int id)
+    {
+        var course = Courses.FirstOrDefault(c => c.Id == id);
+        if (course == null)
+        {
+            return NotFound();
+        }
+
+        Courses.Remove(course);
+        return NoContent();
+    }
 }
