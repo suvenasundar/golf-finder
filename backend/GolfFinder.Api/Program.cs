@@ -17,7 +17,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<ICourseRepository, EfCourseRepository>();    
 builder.Services.AddCors(options =>
     options.AddPolicy("Angular", policy =>
-        policy.WithOrigins("http://localhost:4100")
+        policy.WithOrigins("http://localhost:4100", "https://suvenasundar.github.io")
               .AllowAnyHeader()
               .AllowAnyMethod()));
 builder.Services.AddDbContext<AppDbContext>(options =>
